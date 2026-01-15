@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lighting Services - NONO Entertainment</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+    body, html {
+      height: 100%;
+      overflow-x: hidden;
+      color: #fff;
+    }
+
+    /* Background with hc00 Image */
+    body {
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                  url('hc00.jpg') center/cover fixed;
+      background-attachment: fixed;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 25px 40px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      z-index: 1000;
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+    }
+
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .back-btn {
+      padding: 12px 30px;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3));
+      backdrop-filter: blur(20px);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .back-btn:hover {
+      transform: translateY(-3px);
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.4), rgba(118, 75, 162, 0.4));
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 120px 20px 40px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 30px;
+      text-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    .content {
+      background: rgba(255,255,255,0.08);
+      padding: 40px;
+      border-radius: 25px;
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.15);
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+    }
+
+    .info-section {
+      margin-bottom: 25px;
+      line-height: 1.8;
+    }
+
+    .info-section p {
+      margin-bottom: 15px;
+      font-size: 1.05rem;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      margin-top: 35px;
+      margin-bottom: 15px;
+      color: #ffd700;
+      text-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .feature-card {
+      background: rgba(255,255,255,0.08);
+      padding: 30px 25px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.15);
+      transition: all 0.3s ease;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+    }
+
+    .feature-card:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(255,255,255,0.25);
+      transform: translateY(-8px);
+      box-shadow: 0 12px 45px rgba(31, 38, 135, 0.2);
+    }
+
+    .feature-card h3 {
+      color: #667eea;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .cta-button {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 15px 40px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+      border: none;
+      border-radius: 25px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(102, 126, 234, 0.6);
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 2rem; }
+      .content { padding: 20px; }
+      .features { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div class="logo">NONO ENTERTAINMENT</div>
+      <a href="index.html" class="back-btn">Back Home</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <h1>Professional Lighting & Stage Services</h1>
+    
+    <div class="content">
+      <div class="info-section">
+        <p style="font-size: 1.1rem; line-height: 1.8;">
+          Transform your venue with stunning, dynamic lighting and professional stage installations. Our expert lighting design 
+          creates atmosphere, highlights performers, and engages audiences with cutting-edge visual technology for unforgettable events.
+        </p>
+      </div>
+
+      <h2>Professional Lighting Solutions</h2>
+      <div class="info-section">
+        <p>
+          NONO Entertainment provides comprehensive lighting and stage solutions for any event in Mandeni and surrounding regions. 
+          Whether you're hosting an intimate gathering or a large outdoor festival, our professional team has the expertise and 
+          equipment to create the perfect visual atmosphere for your occasion.
+        </p>
+        <p>
+          Our lighting designers work closely with you to understand your event vision, theme, and requirements, then create 
+          custom lighting designs that bring that vision to life. From subtle ambient lighting to spectacular light shows, 
+          we have you covered.
+        </p>
+      </div>
+
+      <h2>Lighting Services & Equipment</h2>
+      <div class="features">
+        <div class="feature-card">
+          <h3>LED Light Shows</h3>
+          <p>Programmable LED systems with millions of color combinations for stunning visual effects and atmosphere creation.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Projection Mapping</h3>
+          <p>Advanced projection technology to create immersive visual experiences on any surface, building, or stage.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Stage Spotlights & Follow Spots</h3>
+          <p>Professional spotlights and follow spots for precise lighting of performers, speakers, and key stage areas.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Power & Distribution Systems</h3>
+          <p>Heavy-duty power distribution, backup systems, and redundancies for complete reliability and safety.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Custom Light Design</h3>
+          <p>Personalized lighting design tailored to your event theme, brand colors, and creative vision.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Digital Control & Automation</h3>
+          <p>Advanced lighting control systems with programmable sequences and real-time adjustments for live events.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Stage Construction & Setup</h3>
+          <p>Professional stage design, construction, and installation with all safety certifications and requirements met.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Rigging & Structural Support</h3>
+          <p>Professional rigging services for hanging lights, screens, and equipment with certified engineers.</p>
+        </div>
+      </div>
+
+      <h2>Stage Solutions</h2>
+      <div class="info-section">
+        <p>
+          <strong>Custom Stage Design</strong> - We design and build custom stages tailored to your event space and requirements, 
+          from small intimate stages to large outdoor festival stages.
+        </p>
+        <p>
+          <strong>Backdrop & Set Design</strong> - Professional backdrops, scenic elements, and set design to enhance your event theme.
+        </p>
+        <p>
+          <strong>Stage Heights & Configurations</strong> - Flexible stage options from 6 inches to 4+ feet high with various configurations.
+        </p>
+        <p>
+          <strong>Outdoor Event Staging</strong> - Weatherproof stages designed for outdoor events, festivals, and open-air celebrations.
+        </p>
+      </div>
+
+      <h2>Lighting for Different Events</h2>
+      <div class="info-section">
+        <p>
+          <strong>Concerts & Music Events:</strong> Full light shows synchronized with music, dynamic color changes, and performer spotlighting.
+        </p>
+        <p>
+          <strong>Corporate Events:</strong> Professional lighting for product launches, conferences, and business galas with brand color integration.
+        </p>
+        <p>
+          <strong>Weddings & Celebrations:</strong> Romantic ambient lighting, uplighting, and special effects for memorable moments.
+        </p>
+        <p>
+          <strong>Outdoor Festivals:</strong> Large-scale lighting installations for open-air events, street festivals, and community gatherings.
+        </p>
+        <p>
+          <strong>Home Coming Events:</strong> Festive lighting that captures the energy and spirit of Mandeni's annual celebrations.
+        </p>
+        <p>
+          <strong>Religious & Cultural Events:</strong> Respectful lighting designs that enhance spiritual and cultural significance.
+        </p>
+      </div>
+
+      <h2>Why Choose Our Lighting Services?</h2>
+      <div class="info-section">
+        <p>✓ Latest LED and lighting technology</p>
+        <p>✓ Experienced lighting designers and technicians</p>
+        <p>✓ Custom design for your event vision</p>
+        <p>✓ Professional installation and setup</p>
+        <p>✓ 24/7 on-site technical support</p>
+        <p>✓ Safety certified and fully insured</p>
+        <p>✓ Flexible packages for any budget</p>
+        <p>✓ Fast setup and professional teardown</p>
+      </div>
+
+      <h2>Complete Event Solution</h2>
+      <div class="info-section">
+        <p>
+          For maximum impact, combine our lighting services with our professional sound systems and stage equipment. 
+          NONO Entertainment provides end-to-end event production, ensuring every technical element works together seamlessly 
+          to create an unforgettable experience.
+        </p>
+      </div>
+
+      <button class="cta-button">Schedule a Lighting Consultation</button>
+    </div>
+  </div>
+  <!-- Footer -->
+  <footer style="background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(20px); border-top: 1px solid rgba(255, 255, 255, 0.1); padding: 50px 40px 30px; position: relative; z-index: 2; margin-top: 60px;">
+    <div style="max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px;">
+      <div>
+        <h4 style="font-size: 1.1rem; margin-bottom: 20px; color: #fff; font-weight: 700;">About NONO Entertainment</h4>
+        <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.95rem; line-height: 1.8;">Premium event production company specializing in entertainment solutions.</p>
+      </div>
+
+      <div>
+        <h4 style="font-size: 1.1rem; margin-bottom: 20px; color: #fff; font-weight: 700;">Quick Links</h4>
+        <a href="index.html" style="color: rgba(255, 255, 255, 0.7); text-decoration: none; display: block; margin-bottom: 10px;">Home</a>
+        <a href="sound-system.html" style="color: rgba(255, 255, 255, 0.7); text-decoration: none; display: block; margin-bottom: 10px;">Sound Systems</a>
+        <a href="lighting.html" style="color: rgba(255, 255, 255, 0.7); text-decoration: none; display: block; margin-bottom: 10px;">Lighting</a>
+      </div>
+
+      <div>
+        <h4 style="font-size: 1.1rem; margin-bottom: 20px; color: #fff; font-weight: 700;">Contact</h4>
+        <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.95rem; line-height: 1.8;">Mandeni, KwaZulu-Natal<br>South Africa</p>
+      </div>
+
+      <div>
+        <h4 style="font-size: 1.1rem; margin-bottom: 20px; color: #fff; font-weight: 700;">Hours</h4>
+        <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.95rem; line-height: 1.8;">Mon-Fri: 9AM-6PM<br>Sat: 10AM-4PM<br>24/7 Support Available</p>
+      </div>
+    </div>
+
+    <div style="border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 25px; text-align: center; color: rgba(255, 255, 255, 0.6); font-size: 0.9rem;">
+      <p>&copy; 2026 NONO Entertainment. All Rights Reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sound System Booking - NONO Entertainment</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+    body, html {
+      height: 100%;
+      overflow-x: hidden;
+      color: #fff;
+    }
+
+    /* Background with hc00 Image */
+    body {
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                  url('hc00.jpg') center/cover fixed;
+      background-attachment: fixed;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 25px 40px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      z-index: 1000;
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+    }
+
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .back-btn {
+      padding: 12px 30px;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3));
+      backdrop-filter: blur(20px);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .back-btn:hover {
+      transform: translateY(-3px);
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.4), rgba(118, 75, 162, 0.4));
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 120px 20px 40px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 30px;
+      text-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    .content {
+      background: rgba(0,0,0,0.6);
+      padding: 40px;
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255,215,0,0.3);
+    }
+
+    .landing-image {
+      width: 100%;
+      max-width: 700px;
+      height: 400px;
+      object-fit: cover;
+      margin: 30px auto;
+      border-radius: 15px;
+      border: 3px solid rgba(255,215,0,0.5);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+      display: block;
+    }
+
+    .info-section {
+      margin-bottom: 25px;
+      line-height: 1.8;
+    }
+
+    .info-section p {
+      margin-bottom: 15px;
+      font-size: 1.05rem;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      margin-top: 35px;
+      margin-bottom: 15px;
+      color: #ffd700;
+      text-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .feature-card {
+      background: rgba(255,255,255,0.1);
+      padding: 25px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,215,0,0.5);
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      background: rgba(255,215,0,0.2);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(255,215,0,0.3);
+    }
+
+    .feature-card h3 {
+      color: #ffd700;
+      margin-bottom: 10px;
+    }
+
+    .cta-button {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 15px 40px;
+      background: linear-gradient(135deg, #ffd700, #ff8c00);
+      color: #000;
+      border: none;
+      border-radius: 30px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+    }
+
+    .cta-button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 30px rgba(255,215,0,0.8);
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 2rem; }
+      .content { padding: 20px; }
+      .features { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div class="logo">NONO ENTERTAINMENT</div>
+      <a href="index.html" class="back-btn">Back Home</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <h1>Sound System Booking</h1>
+    
+    <div class="content">
+      <img src="s.jpg" alt="Professional Sound System" class="landing-image">
+
+      <div class="info-section">
+        <p style="font-size: 1.1rem; line-height: 1.8;">
+          Professional sound systems for any event. From intimate gatherings to large stadium productions, 
+          our state-of-the-art audio equipment and experienced technicians ensure pristine sound quality every single time.
+        </p>
+      </div>
+
+      <h2>Why Choose Our Sound Systems?</h2>
+      <div class="info-section">
+        <p>
+          NONO Entertainment provides the highest quality audio solutions for events across KwaZulu-Natal and beyond. 
+          Our sound systems are perfect for outdoor events, festivals, concerts, weddings, corporate functions, and community gatherings.
+        </p>
+        <p>
+          With over a decade of experience, we understand that great sound is the backbone of any successful event. 
+          Our team of certified audio engineers ensures every word is heard, every beat is felt, and every moment is perfect.
+        </p>
+      </div>
+
+      <h2>Our Sound System Features</h2>
+      <div class="features">
+        <div class="feature-card">
+          <h3>High-Power Amplification</h3>
+          <p>Professional grade amplifiers and speakers capable of crystal clear output for venues of any size from 100 to 5000+ attendees.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Expert Mixing & Production</h3>
+          <p>Award-winning sound engineers to manage live mixing, EQ adjustment, dynamics, and real-time audio control.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Wireless Microphone Systems</h3>
+          <p>Multiple wireless channels for singers, speakers, and performers with zero interference or dropout issues.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Professional Music Playback</h3>
+          <p>High-fidelity music playback with backup systems, digital controllers, and seamless track transitions.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Complete Installation & Setup</h3>
+          <p>Full system setup, line array configuration, testing, and professional cable management for clean aesthetics.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>24/7 Technical Support</h3>
+          <p>On-site technicians available throughout your event for immediate troubleshooting and support.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Multi-Zone Audio</h3>
+          <p>Independent audio zones for different areas of large events with synchronized playback.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Digital Mixing Consoles</h3>
+          <p>State-of-the-art mixing boards with recording capabilities and live streaming integration.</p>
+        </div>
+      </div>
+
+      <h2>Perfect For</h2>
+      <div class="info-section">
+        <p>✓ Large outdoor events and festivals</p>
+        <p>✓ Concerts and live music performances</p>
+        <p>✓ Weddings and celebrations</p>
+        <p>✓ Corporate events and conferences</p>
+        <p>✓ Community gatherings and picnics</p>
+        <p>✓ Awards ceremonies and galas</p>
+        <p>✓ Product launches and trade shows</p>
+        <p>✓ Religious gatherings and services</p>
+      </div>
+
+      <button class="cta-button">Request a Sound System Quote</button>
+    </div>
+  </div>
+  <!-- Footer -->
+  <footer style="background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(20px); border-top: 1px solid rgba(255, 255, 255, 0.1); padding: 50px 40px 30px; position: relative; z-index: 2; margin-top: 60px;">
+    <div style="max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px;">
+      <div>
+        <h4 style="font-size: 1.1rem; margin-bottom: 20px; color: #fff; font-weight: 700;">About NONO Entertainment</h4>
+        <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.95rem; line-height: 1.8;">Premium event production company specializing in entertainment solutions.</p>
+      </div>
+
+      <div>
+        <h4 style="font-size: 1.1rem; margin-bottom: 20px; color: #fff; font-weight: 700;">Quick Links</h4>
+        <a href="index.html" style="color: rgba(255, 255, 255, 0.7); text-decoration: none; display: block; margin-bottom: 10px;">Home</a>
+        <a href="sound-system.html" style="color: rgba(255, 255, 255, 0.7); text-decoration: none; display: block; margin-bottom: 10px;">Sound Systems</a>
+        <a href="lighting.html" style="color: rgba(255, 255, 255, 0.7); text-decoration: none; display: block; margin-bottom: 10px;">Lighting</a>
+      </div>
+
+      <div>
+        <h4 style="font-size: 1.1rem; margin-bottom: 20px; color: #fff; font-weight: 700;">Contact</h4>
+        <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.95rem; line-height: 1.8;">Mandeni, KwaZulu-Natal<br>South Africa</p>
+      </div>
+
+      <div>
+        <h4 style="font-size: 1.1rem; margin-bottom: 20px; color: #fff; font-weight: 700;">Hours</h4>
+        <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.95rem; line-height: 1.8;">Mon-Fri: 9AM-6PM<br>Sat: 10AM-4PM<br>24/7 Support Available</p>
+      </div>
+    </div>
+
+    <div style="border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 25px; text-align: center; color: rgba(255, 255, 255, 0.6); font-size: 0.9rem;">
+      <p>&copy; 2026 NONO Entertainment. All Rights Reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

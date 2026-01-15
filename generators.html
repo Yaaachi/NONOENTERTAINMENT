@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generator Services - NONO Entertainment</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+    body, html {
+      height: 100%;
+      overflow-x: hidden;
+      color: #fff;
+    }
+
+    /* Background with hc00 Image */
+    body {
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                  url('hc00.jpg') center/cover fixed;
+      background-attachment: fixed;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 25px 40px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      z-index: 1000;
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+    }
+
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .back-btn {
+      padding: 12px 30px;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3));
+      backdrop-filter: blur(20px);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .back-btn:hover {
+      transform: translateY(-3px);
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.4), rgba(118, 75, 162, 0.4));
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 120px 20px 40px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 30px;
+      text-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    .content {
+      background: rgba(255,255,255,0.08);
+      padding: 40px;
+      border-radius: 25px;
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.15);
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+    }
+
+    .landing-image {
+      width: 100%;
+      max-width: 700px;
+      height: 400px;
+      object-fit: cover;
+      margin: 30px auto;
+      border-radius: 15px;
+      border: 3px solid rgba(255,215,0,0.5);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+      display: block;
+    }
+
+    .info-section {
+      margin-bottom: 25px;
+      line-height: 1.8;
+    }
+
+    .info-section p {
+      margin-bottom: 15px;
+      font-size: 1.05rem;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      margin-top: 35px;
+      margin-bottom: 15px;
+      color: #ffd700;
+      text-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .feature-card {
+      background: rgba(255,255,255,0.08);
+      padding: 30px 25px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.15);
+      transition: all 0.3s ease;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+    }
+
+    .feature-card:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(255,255,255,0.25);
+      transform: translateY(-8px);
+      box-shadow: 0 12px 45px rgba(31, 38, 135, 0.2);
+    }
+
+    .feature-card h3 {
+      color: #667eea;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .cta-button {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 15px 40px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+      border: none;
+      border-radius: 25px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(102, 126, 234, 0.6);
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 2rem; }
+      .content { padding: 20px; }
+      .features { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div class="logo">NONO ENTERTAINMENT</div>
+      <a href="index.html" class="back-btn">Back Home</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <h1>Generator & Power Solutions</h1>
+    
+    <div class="content">
+      <img src="gen.jpg" alt="Industrial Generator for Events" class="landing-image">
+
+      <div class="info-section">
+        <p style="font-size: 1.1rem; line-height: 1.8;">
+          Reliable power generation for outdoor events of any size. Our industrial-grade generators provide continuous, 
+          stable power for complete event setups without interruptions, ensuring all your equipment runs perfectly.
+        </p>
+      </div>
+
+      <h2>Why Our Generators?</h2>
+      <div class="info-section">
+        <p>
+          At NONO Entertainment, we understand that power is critical for successful outdoor events. Whether you're hosting 
+          a large festival, concert, corporate gathering, or community celebration in Mandeni or surrounding areas, our generators 
+          ensure you never run out of power.
+        </p>
+        <p>
+          Our equipment is regularly maintained, tested, and certified for safety. We pride ourselves on reliable, problem-free 
+          power delivery so you can focus on what matters - your event.
+        </p>
+      </div>
+
+      <h2>Generator Specifications</h2>
+      <div class="features">
+        <div class="feature-card">
+          <h3>High-Capacity Generators</h3>
+          <p>Industrial generators ranging from 10kW to 100kW+ for events of any scale and power requirements.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Silent Operation</h3>
+          <p>Acoustic enclosures and mufflers for low-noise operation without compromising power output performance.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Power Distribution Units</h3>
+          <p>Professional distribution panels with circuit protection, surge protection, and multiple outlet types.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>24/7 Availability</h3>
+          <p>Round-the-clock generator rental and delivery for last-minute requirements and emergency situations.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Professional Maintenance</h3>
+          <p>Full maintenance, fuel monitoring, regular servicing, and immediate support during your event.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Safety Certified</h3>
+          <p>All generators fully inspected, tested, and certified for safe operation and compliance with regulations.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Eco-Friendly Options</h3>
+          <p>Modern fuel-efficient generators with low emission technology for environmental responsibility.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>On-Site Technician</h3>
+          <p>Professional technicians available on-site to monitor, maintain, and support generator operations.</p>
+        </div>
+      </div>
+
+      <h2>Ideal For</h2>
+      <div class="info-section">
+        <p>✓ Outdoor festivals and concerts</p>
+        <p>✓ Large outdoor events (500+ attendees)</p>
+        <p>✓ Sound and lighting systems</p>
+        <p>✓ Food service and catering equipment</p>
+        <p>✓ Medical and emergency services</p>
+        <p>✓ Construction and temporary facilities</p>
+        <p>✓ Broadcasting and live streaming</p>
+        <p>✓ Holiday celebrations and gatherings</p>
+      </div>
+
+      <h2>Generator Rental Includes</h2>
+      <div class="info-section">
+        <p>✓ Delivery and setup at your venue</p>
+        <p>✓ Fuel (up to specified quantity)</p>
+        <p>✓ On-site monitoring and support</p>
+        <p>✓ Professional cable runs</p>
+        <p>✓ Safety equipment and protocols</p>
+        <p>✓ Pickup and removal after event</p>
+      </div>
+
+      <button class="cta-button">Get Your Generator Quote Now</button>
+    </div>
+  </div>
+  <!-- Footer -->
+  <footer style="background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(20px); border-top: 1px solid rgba(255, 255, 255, 0.1); padding: 50px 40px 30px; position: relative; z-index: 2; margin-top: 60px;">
+    <div style="max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px;">
+      <div>
+        <h4 style="font-size: 1.1rem; margin-bottom: 20px; color: #fff; font-weight: 700;">About NONO Entertainment</h4>
+        <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.95rem; line-height: 1.8;">Premium event production company specializing in entertainment solutions.</p>
+      </div>
+
+      <div>
+        <h4 style="font-size: 1.1rem; margin-bottom: 20px; color: #fff; font-weight: 700;">Quick Links</h4>
+        <a href="index.html" style="color: rgba(255, 255, 255, 0.7); text-decoration: none; display: block; margin-bottom: 10px;">Home</a>
+        <a href="sound-system.html" style="color: rgba(255, 255, 255, 0.7); text-decoration: none; display: block; margin-bottom: 10px;">Sound Systems</a>
+        <a href="lighting.html" style="color: rgba(255, 255, 255, 0.7); text-decoration: none; display: block; margin-bottom: 10px;">Lighting</a>
+      </div>
+
+      <div>
+        <h4 style="font-size: 1.1rem; margin-bottom: 20px; color: #fff; font-weight: 700;">Contact</h4>
+        <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.95rem; line-height: 1.8;">Mandeni, KwaZulu-Natal<br>South Africa</p>
+      </div>
+
+      <div>
+        <h4 style="font-size: 1.1rem; margin-bottom: 20px; color: #fff; font-weight: 700;">Hours</h4>
+        <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.95rem; line-height: 1.8;">Mon-Fri: 9AM-6PM<br>Sat: 10AM-4PM<br>24/7 Support Available</p>
+      </div>
+    </div>
+
+    <div style="border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 25px; text-align: center; color: rgba(255, 255, 255, 0.6); font-size: 0.9rem;">
+      <p>&copy; 2026 NONO Entertainment. All Rights Reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

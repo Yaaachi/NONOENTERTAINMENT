@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Recording - NONO Entertainment</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+    body, html {
+      height: 100%;
+      overflow-x: hidden;
+      color: #fff;
+    }
+
+    /* Background with hc00 Image */
+    body {
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                  url('hc00.jpg') center/cover fixed;
+      background-attachment: fixed;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 25px 40px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      z-index: 1000;
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+    }
+
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .back-btn {
+      padding: 12px 30px;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3));
+      backdrop-filter: blur(20px);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .back-btn:hover {
+      transform: translateY(-3px);
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.4), rgba(118, 75, 162, 0.4));
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 120px 20px 40px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 30px;
+      text-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    .content {
+      background: rgba(255,255,255,0.08);
+      padding: 40px;
+      border-radius: 25px;
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.15);
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+    }
+
+    .studio-images {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin: 30px 0;
+    }
+
+    .studio-img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 2px solid rgba(255,215,0,0.5);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    .info-section {
+      margin-bottom: 25px;
+      line-height: 1.8;
+    }
+
+    .info-section p {
+      margin-bottom: 15px;
+      font-size: 1.05rem;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      margin-top: 35px;
+      margin-bottom: 15px;
+      color: #ffd700;
+      text-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .feature-card {
+      background: rgba(255,255,255,0.08);
+      padding: 30px 25px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.15);
+      transition: all 0.3s ease;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+    }
+
+    .feature-card:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(255,255,255,0.25);
+      transform: translateY(-8px);
+      box-shadow: 0 12px 45px rgba(31, 38, 135, 0.2);
+    }
+
+    .feature-card h3 {
+      color: #667eea;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .cta-button {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 15px 40px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+      border: none;
+      border-radius: 25px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(102, 126, 234, 0.6);
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 2rem; }
+      .content { padding: 20px; }
+      .features { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div class="logo">NONO ENTERTAINMENT</div>
+      <a href="index.html" class="back-btn">Back Home</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <h1>Studio Recording Services</h1>
+    
+    <div class="content">
+      <div class="studio-images">
+        <img src="studio.jpg" alt="Professional Recording Studio" class="studio-img">
+        <img src="studio2.jpg" alt="Studio Equipment and Control Room" class="studio-img">
+      </div>
+
+      <div class="info-section">
+        <p style="font-size: 1.1rem; line-height: 1.8;">
+          Professional studio recording services with state-of-the-art equipment and experienced engineers. 
+          A platform for local and international artists to showcase their talents and share their music with the world. 
+          From single track recordings to full album production, we deliver studio-quality results.
+        </p>
+      </div>
+
+      <h2>Your Recording Home</h2>
+      <div class="info-section">
+        <p>
+          NONO Entertainment operates a world-class recording studio equipped with the latest technology and professional-grade 
+          equipment. Whether you're a local artist from Mandeni looking to record your first song, an established act planning 
+          your next album, or an international artist passing through South Africa, our studio is your perfect recording home.
+        </p>
+        <p>
+          We specialize in helping artists realize their creative vision with technical excellence and artistic guidance. 
+          Our experienced team understands the unique needs of different genres and artist styles, providing personalized 
+          production that brings out the best in your music.
+        </p>
+      </div>
+
+      <h2>Studio Services</h2>
+      <div class="features">
+        <div class="feature-card">
+          <h3>Full Music Production</h3>
+          <p>Complete production from pre-production planning through final mastering, mixing, and distribution setup.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Professional Recording</h3>
+          <p>High-fidelity recording with premium microphones, acoustic treatment, and professional isolation booths.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Mixing & Mastering</h3>
+          <p>Professional mixing engineers and state-of-the-art mastering facilities for broadcast and streaming quality.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Multi-Track Recording</h3>
+          <p>Advanced multi-track capabilities for layered arrangements, overdubs, and complex musical compositions.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Distribution Support</h3>
+          <p>Help with distribution to all major streaming platforms including Spotify, Apple Music, YouTube, and more.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Award-Winning Engineers</h3>
+          <p>Work with experienced sound engineers and producers with years of industry expertise and proven track records.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Live Session Recording</h3>
+          <p>Capture live performances and jam sessions with full professional production quality.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Music Composition & Arrangement</h3>
+          <p>Professional composers and arrangers to help develop and enhance your musical ideas.</p>
+        </div>
+      </div>
+
+      <h2>Showcase Your Talent</h2>
+      <div class="info-section">
+        <p>
+          <strong>Local Artists:</strong> NONO Entertainment is committed to supporting local talent from Mandeni and KwaZulu-Natal. 
+          We offer affordable recording packages to help emerging artists record their music professionally and reach wider audiences.
+        </p>
+        <p>
+          <strong>International Artists:</strong> Traveling through South Africa? Our studio welcomes international artists. 
+          We've hosted musicians from around the world, providing professional facilities and technical expertise to any skill level.
+        </p>
+        <p>
+          <strong>Collaborations:</strong> We facilitate collaborations between local and international artists, creating unique 
+          fusion projects that showcase the talent of Mandeni to the world.
+        </p>
+      </div>
+
+      <h2>Recording Packages</h2>
+      <div class="info-section">
+        <p>
+          <strong>Single Track Recording</strong> - Perfect for artists testing the waters or recording singles for release
+        </p>
+        <p>
+          <strong>EP Production</strong> - A 5-7 track project with professional mixing and mastering
+        </p>
+        <p>
+          <strong>Full Album Production</strong> - Complete album package from recording through final delivery
+        </p>
+        <p>
+          <strong>Demo Recording</strong> - Affordable demo packages for songwriting and pitching
+        </p>
+        <p>
+          <strong>Live Session Recording</strong> - Document your live performances with studio quality audio
+        </p>
+      </div>
+
+      <h2>Why Choose NONO Entertainment Studio?</h2>
+      <div class="info-section">
+        <p>✓ State-of-the-art recording equipment</p>
+        <p>✓ Experienced, award-winning producers and engineers</p>
+        <p>✓ Affordable rates for local artists</p>
+        <p>✓ Professional yet welcoming atmosphere</p>
+        <p>✓ Complete production support and guidance</p>
+        <p>✓ Distribution and marketing assistance</p>
+        <p>✓ Quality assurance and technical excellence</p>
+        <p>✓ Flexible scheduling and project timelines</p>
+      </div>
+
+      <button class="cta-button">Book Your Studio Session Today</button>
+    </div>
+  </div>
+  <!-- Footer -->
+  <footer style="background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(20px); border-top: 1px solid rgba(255, 255, 255, 0.1); padding: 50px 40px 30px; position: relative; z-index: 2; margin-top: 60px;">
+    <div style="max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px;">
+      <div>
+        <h4 style="font-size: 1.1rem; margin-bottom: 20px; color: #fff; font-weight: 700;">About NONO Entertainment</h4>
+        <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.95rem; line-height: 1.8;">Premium event production company specializing in entertainment solutions.</p>
+      </div>
+
+      <div>
+        <h4 style="font-size: 1.1rem; margin-bottom: 20px; color: #fff; font-weight: 700;">Quick Links</h4>
+        <a href="index.html" style="color: rgba(255, 255, 255, 0.7); text-decoration: none; display: block; margin-bottom: 10px;">Home</a>
+        <a href="sound-system.html" style="color: rgba(255, 255, 255, 0.7); text-decoration: none; display: block; margin-bottom: 10px;">Sound Systems</a>
+        <a href="lighting.html" style="color: rgba(255, 255, 255, 0.7); text-decoration: none; display: block; margin-bottom: 10px;">Lighting</a>
+      </div>
+
+      <div>
+        <h4 style="font-size: 1.1rem; margin-bottom: 20px; color: #fff; font-weight: 700;">Contact</h4>
+        <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.95rem; line-height: 1.8;">Mandeni, KwaZulu-Natal<br>South Africa</p>
+      </div>
+
+      <div>
+        <h4 style="font-size: 1.1rem; margin-bottom: 20px; color: #fff; font-weight: 700;">Hours</h4>
+        <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.95rem; line-height: 1.8;">Mon-Fri: 9AM-6PM<br>Sat: 10AM-4PM<br>24/7 Support Available</p>
+      </div>
+    </div>
+
+    <div style="border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 25px; text-align: center; color: rgba(255, 255, 255, 0.6); font-size: 0.9rem;">
+      <p>&copy; 2026 NONO Entertainment. All Rights Reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

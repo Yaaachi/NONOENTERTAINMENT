@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Coming Event - NONO Entertainment</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+    body, html {
+      height: 100%;
+      overflow-x: hidden;
+      color: #fff;
+    }
+
+    /* Background with hc00 Image */
+    body {
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                  url('hc00.jpg') center/cover fixed;
+      background-attachment: fixed;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 25px 40px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      z-index: 1000;
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+    }
+
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .back-btn {
+      padding: 12px 30px;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3));
+      backdrop-filter: blur(20px);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .back-btn:hover {
+      transform: translateY(-3px);
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.4), rgba(118, 75, 162, 0.4));
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 120px 20px 40px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      text-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-top: 40px;
+      margin-bottom: 20px;
+      color: #ffd700;
+      text-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    .year-nav {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .year-btn {
+      padding: 10px 20px;
+      background: rgba(255,255,255,0.2);
+      border: 2px solid rgba(255,215,0,0.5);
+      color: #fff;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+
+    .year-btn:hover, .year-btn.active {
+      background: rgba(255,215,0,0.8);
+      color: #000;
+      border-color: #ffd700;
+      transform: scale(1.05);
+    }
+
+    .content {
+      background: rgba(255,255,255,0.08);
+      padding: 40px;
+      border-radius: 25px;
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.15);
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+    }
+
+    .landing-image {
+      width: 100%;
+      max-width: 600px;
+      margin: 30px auto;
+      border-radius: 15px;
+      border: 3px solid rgba(255,215,0,0.5);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    }
+
+    .info-section {
+      margin-bottom: 30px;
+      line-height: 1.8;
+    }
+
+    .info-section p {
+      margin-bottom: 15px;
+      font-size: 1.05rem;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .feature-card {
+      background: rgba(255,255,255,0.08);
+      padding: 30px 25px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.15);
+      transition: all 0.3s ease;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+    }
+
+    .feature-card:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(255,255,255,0.25);
+      transform: translateY(-8px);
+      box-shadow: 0 12px 45px rgba(31, 38, 135, 0.2);
+    }
+
+    .feature-card h3 {
+      color: #667eea;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .cta-button {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 15px 40px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+      border: none;
+      border-radius: 25px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(102, 126, 234, 0.6);
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 2rem; }
+      h2 { font-size: 1.5rem; }
+      .content { padding: 20px; }
+      .features { grid-template-columns: 1fr; }
+      .year-nav { gap: 10px; }
+      .year-btn { padding: 8px 15px; font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div class="logo">NONO ENTERTAINMENT</div>
+      <a href="index.html" class="back-btn">Back Home</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <h1>Mandeni Home Coming Event</h1>
+    
+    <div class="year-nav">
+      <button class="year-btn active" onclick="showYear(8)">8th Annual</button>
+      <button class="year-btn" onclick="showYear(9)">9th Annual</button>
+      <button class="year-btn" onclick="showYear(10)">10th Annual</button>
+      <button class="year-btn" onclick="showYear(11)">11th Annual</button>
+    </div>
+
+    <div class="content">
+      <img src="hc0.jpg" alt="Mandeni Home Coming Event" class="landing-image">
+      
+      <div class="info-section">
+        <h2>About the Mandeni Home Coming Event</h2>
+        <p>
+          The Mandeni Home Coming Event, also known as the Mandeni Homecoming Picnic, is an annual community celebration 
+          held in Mandeni, KwaZulu-Natal, South Africa, usually around 24 December during the festive season.
+        </p>
+      </div>
+
+      <div class="info-section">
+        <h2>What the Event Is</h2>
+        <p>
+          It is a festive outdoor gathering that brings together people originally from Mandeni, including those who live 
+          or work elsewhere, allowing them to reconnect with family, friends, and the broader community during the holidays.
+        </p>
+        <p>
+          The event is typically hosted at venues such as Ngcedomhlophe Sports Field and runs from the afternoon into the evening, 
+          creating a perfect setting for celebration and unity.
+        </p>
+      </div>
+
+      <div class="info-section">
+        <h2>Activities and Entertainment</h2>
+        <p>
+          The event features live music performances by local and well-known South African artists, bringing together diverse 
+          talent to entertain the gathering.
+        </p>
+        <p>
+          It has a picnic-style atmosphere, where attendees bring blankets, enjoy food stalls, and socialize in a relaxed, 
+          family-friendly environment.
+        </p>
+        <p>
+          It is regarded as one of the most anticipated annual events in Mandeni, known for its cultural energy and festive spirit.
+        </p>
+      </div>
+
+      <div class="info-section">
+        <h2>Purpose and Importance</h2>
+        <p>
+          The Mandeni Home Coming Event aims to strengthen community unity, celebrate local culture, and foster pride among 
+          residents and returning community members.
+        </p>
+        <p>
+          It also contributes to local economic activity and promotes Mandeni as a cultural and social destination during the 
+          festive season, boosting tourism and local business.
+        </p>
+      </div>
+
+      <h2>Our Services for Your Event</h2>
+      <div class="features">
+        <div class="feature-card">
+          <h3>Professional Sound System</h3>
+          <p>Crystal clear audio with state-of-the-art equipment for speeches, performances, and entertainment.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Dynamic Lighting</h3>
+          <p>Stunning visual effects and atmospheric lighting that transforms any venue into an amazing space.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Live Entertainment Coordination</h3>
+          <p>Professional coordination with local and well-known artists for memorable performances.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Photography & Videography</h3>
+          <p>Professional capture of your special moments with high-quality production for lasting memories.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Stage Setup & Design</h3>
+          <p>Complete stage design and construction with professional rigging for outdoor events.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Generator & Power Solutions</h3>
+          <p>Reliable power generation for all outdoor events ensuring uninterrupted service.</p>
+        </div>
+      </div>
+
+      <button class="cta-button">Book Your Home Coming Event</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer style="background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(20px); border-top: 1px solid rgba(255, 255, 255, 0.1); padding: 50px 40px 30px; position: relative; z-index: 2; margin-top: 60px;">
+    <div style="max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px;">
+      <div>
+        <h4 style="font-size: 1.1rem; margin-bottom: 20px; color: #fff; font-weight: 700;">About NONO Entertainment</h4>
+        <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.95rem; line-height: 1.8;">Premium event production company specializing in entertainment solutions.</p>
+      </div>
+
+      <div>
+        <h4 style="font-size: 1.1rem; margin-bottom: 20px; color: #fff; font-weight: 700;">Quick Links</h4>
+        <a href="index.html" style="color: rgba(255, 255, 255, 0.7); text-decoration: none; display: block; margin-bottom: 10px;">Home</a>
+        <a href="sound-system.html" style="color: rgba(255, 255, 255, 0.7); text-decoration: none; display: block; margin-bottom: 10px;">Sound Systems</a>
+        <a href="lighting.html" style="color: rgba(255, 255, 255, 0.7); text-decoration: none; display: block; margin-bottom: 10px;">Lighting</a>
+      </div>
+
+      <div>
+        <h4 style="font-size: 1.1rem; margin-bottom: 20px; color: #fff; font-weight: 700;">Contact</h4>
+        <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.95rem; line-height: 1.8;">Mandeni, KwaZulu-Natal<br>South Africa</p>
+      </div>
+
+      <div>
+        <h4 style="font-size: 1.1rem; margin-bottom: 20px; color: #fff; font-weight: 700;">Hours</h4>
+        <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.95rem; line-height: 1.8;">Mon-Fri: 9AM-6PM<br>Sat: 10AM-4PM<br>24/7 Support Available</p>
+      </div>
+    </div>
+
+    <div style="border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 25px; text-align: center; color: rgba(255, 255, 255, 0.6); font-size: 0.9rem;">
+      <p>&copy; 2026 NONO Entertainment. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    function showYear(year) {
+      // Remove active class from all buttons
+      document.querySelectorAll('.year-btn').forEach(btn => btn.classList.remove('active'));
+      // Add active class to clicked button
+      event.target.classList.add('active');
+      
+      // Map year to images
+      const images = {
+        8: 'hc00.jpg',
+        9: 'hc1.jpg',
+        10: '9annual.1.jpg',
+        11: '10anual.jpg'
+      };
+      
+      const imgElement = document.querySelector('.landing-image');
+      if (images[year]) {
+        imgElement.src = images[year];
+        imgElement.alt = `${year}th Annual Mandeni Home Coming Event`;
+      }
+    }
+  </script>
+
+</body>
+</html>
